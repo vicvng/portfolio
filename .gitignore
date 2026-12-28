@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+# Générés automatiquement à chaque build
+public/_opt/
+src/generated/
