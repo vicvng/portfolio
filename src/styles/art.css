@@ -31,7 +31,6 @@ html.art {
 .hero h1 span { display: block; }
 .hero__sub { margin: 1.75rem 0 0; text-transform: uppercase; letter-spacing: 0.28em; font-size: clamp(0.72rem, 1.4vw, 0.95rem); font-weight: 500; }
 .hero__tag { margin: 2rem 0 0; padding-left: 1rem; border-left: 1px solid var(--paper); max-width: 24ch; font-size: 1rem; }
-.hero__vertical { position: absolute; right: 1.25rem; bottom: 8rem; margin: 0; writing-mode: vertical-rl; text-transform: uppercase; letter-spacing: 0.3em; font-size: 0.64rem; }
 
 /* Titres de section */
 .label { margin: 0; text-transform: uppercase; letter-spacing: 0.25em; font-size: 0.8rem; font-weight: 700; }
@@ -39,10 +38,16 @@ html.art {
 
 /* À propos : bande crème à bord incliné */
 .about { position: relative; z-index: 1; margin-top: -4vw; padding: calc(4vw + clamp(3rem, 6vw, 5rem)) 0 clamp(2.5rem, 5vw, 4rem) var(--pad); background: var(--cream); color: var(--ink); clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%); display: grid; gap: 2rem; align-items: center; }
-.about__text { max-width: 36ch; padding-right: var(--pad); }
+.about__text { max-width: 68ch; padding-right: var(--pad); font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.85; }
+.about__text p { margin-bottom: 1.2em; }
 .about__text p:last-child { margin: 0; }
 .about__img { width: 100%; height: clamp(12rem, 24vw, 19rem); object-fit: cover; clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%); }
-@media (min-width: 52rem) { .about { grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 44%); gap: 2.5rem; } }
+@media (min-width: 52rem) {
+  .about { grid-template-columns: minmax(0, 1fr) minmax(0, 30%); gap: 1.75rem 3rem; align-items: start; }
+  .about .label { grid-column: 1 / -1; }
+  .about__text { padding-right: 0; }
+  .about__img { align-self: center; }
+}
 
 /* Productions : collage incliné sur fond noir */
 .works { padding: clamp(3.5rem, 7vw, 6rem) var(--pad) clamp(3rem, 6vw, 5rem); }
@@ -89,7 +94,6 @@ html.art {
 
 @media (max-width: 51.99rem) {
   .hero__art { width: 100%; opacity: 0.6; }
-  .hero__vertical { display: none; }
   .hero { padding-bottom: 8rem; }
   .bar nav a { letter-spacing: 0.14em; }
   .brand span { display: none; }
