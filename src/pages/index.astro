@@ -6,7 +6,9 @@ import { asset, getWorks, paragraphs, picture, url } from '../lib/utils';
 
 const works = await getWorks('professional_projects');
 const categories = [...new Set(works.map((w) => w.data.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
-const hero = picture(site.heroImage);
+const S = site as Record<string, any>;
+const hero = picture(S.heroImage);
+const aboutImg = picture(S.aboutImage);
 const artLink = picture(site.artLinkImage)?.src ?? url('/art-link.svg');
 const sizes = '(min-width: 62rem) 33vw, (min-width: 40rem) 50vw, 100vw';
 ---
@@ -23,24 +25,27 @@ const sizes = '(min-width: 62rem) 33vw, (min-width: 40rem) 50vw, 100vw';
   </header>
 
   <main>
-    <section id="accueil" class="hero wrap">
+    <section id="accueil" class:list={['hero', 'wrap', hero && 'has-visual']}>
       <div class="hero__text">
         <p class="eyebrow">{site.role}</p>
         <h1>{site.headline}</h1>
         <a class="hero__cta" href="#realisations">Voir les réalisations <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="hero__visual" aria-hidden={hero ? undefined : 'true'}>
-        {hero
-          ? <img src={hero.src} srcset={hero.srcset} sizes="(min-width: 62rem) 40vw, 100vw" width={hero.width} height={hero.height} alt="" />
-          : <div class="shapes"><i></i><i></i><i></i></div>}
-      </div>
+      {hero && (
+        <div class="hero__visual">
+          <img src={hero.src} srcset={hero.srcset} sizes="(min-width: 62rem) 40vw, 100vw" width={hero.width} height={hero.height} alt="" />
+        </div>
+      )}
     </section>
 
     <section id="presentation" class="block wrap">
       <h2 class="label">Présentation</h2>
       <div class="presentation">
         <div class="prose">{paragraphs(site.intro).map((p) => <p>{p}</p>)}</div>
-        {site.skills.length > 0 && <ul class="skills">{site.skills.map((s) => <li>{s}</li>)}</ul>}
+<div class="presentation__side">
+          {aboutImg && <img class="presentation__img" src={aboutImg.src} srcset={aboutImg.srcset} sizes="(min-width: 52rem) 30vw, 100vw" width={aboutImg.width} height={aboutImg.height} alt="" loading="lazy" decoding="async" />}
+          {site.skills.length > 0 && <ul class="skills">{site.skills.map((s) => <li>{s}</li>)}</ul>}
+        </div>
       </div>
     </section>
 
