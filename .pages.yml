@@ -41,6 +41,7 @@ content:
       - { name: role, label: Métier, type: string }
       - { name: headline, label: Accroche principale, type: text }
       - { name: heroImage, label: Visuel d’introduction (facultatif), type: image }
+      - { name: aboutImage, label: Image de la section Présentation (facultatif), type: image }
       - { name: intro, label: Présentation (séparer les paragraphes par une ligne vide), type: text }
       - { name: skills, label: Domaines de compétence, type: string, list: true }
       - { name: description, label: Description pour les moteurs de recherche, type: text }
@@ -58,7 +59,7 @@ content:
     filename: "{primary}.md"
     view:
       primary: title
-      fields: [year, size, published, featured, order]
+      fields: [year, size, published, order]
       sort: [order, title]
       default:
         sort: order
@@ -84,7 +85,6 @@ content:
             - { value: large, label: Grand (carré) }
             - { value: tall, label: Haut (portrait) }
       - { name: order, label: Ordre d’affichage (le plus petit en premier), type: number, default: 100 }
-      - { name: featured, label: Mettre en avant (les trois premières servent de visuels pour l’introduction, À propos et Contact), type: boolean, default: false }
       - { name: published, label: Publié sur le site, type: boolean, default: true }
 
   - name: art_site
@@ -96,7 +96,9 @@ content:
       - { name: title, label: Nom d’artiste ou titre (un mot par ligne à l’écran), type: string }
       - { name: subtitle, label: Sous-titre (sous le nom), type: string }
       - { name: tagline, label: Accroche courte, type: text }
-      - { name: vertical, label: Texte vertical (bord droit de l’introduction), type: string }
+      - { name: heroImage, label: Image de l’introduction (grande, plein cadre), type: image }
+      - { name: aboutImage, label: Image de la section À propos, type: image }
+      - { name: contactImage, label: Image de fond de la section Contact (facultatif), type: image }
       - { name: intro, label: Texte « À propos » (séparer les paragraphes par une ligne vide), type: text }
       - { name: description, label: Description pour les moteurs de recherche, type: text }
       - { name: email, label: E-mail (facultatif), type: string }
