@@ -1,0 +1,19 @@
+<script>
+  import Lenis from 'lenis';
+
+  // Défilement fluide, désactivé si l’utilisateur préfère moins d’animations.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -72 } });
+    const raf = (t: number) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    // La visionneuse (fenêtre modale) suspend le défilement de la page.
+    document.addEventListener('lb:open', () => lenis.stop());
+    document.addEventListener('lb:close', () => lenis.start());
+  }
+</script>
+
+<style is:global>
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: clip; }
+</style>

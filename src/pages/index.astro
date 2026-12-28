@@ -1,0 +1,87 @@
+---
+import Pro from '../layouts/Pro.astro';
+import Work from '../components/Work.astro';
+import site from '../data/pro.json';
+import { asset, getWorks, paragraphs, picture, url } from '../lib/utils';
+
+const works = await getWorks('professional_projects');
+const categories = [...new Set(works.map((w) => w.data.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+const hero = picture(site.heroImage);
+const artLink = picture(site.artLinkImage)?.src ?? url('/art-link.svg');
+const sizes = '(min-width: 62rem) 33vw, (min-width: 40rem) 50vw, 100vw';
+---
+<Pro>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="#accueil">{site.name}</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#presentation">Présentation</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero wrap">
+      <div class="hero__text">
+        <p class="eyebrow">{site.role}</p>
+        <h1>{site.headline}</h1>
+        <a class="hero__cta" href="#realisations">Voir les réalisations <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero__visual" aria-hidden={hero ? undefined : 'true'}>
+        {hero
+          ? <img src={hero.src} srcset={hero.srcset} sizes="(min-width: 62rem) 40vw, 100vw" width={hero.width} height={hero.height} alt="" />
+          : <div class="shapes"><i></i><i></i><i></i></div>}
+      </div>
+    </section>
+
+    <section id="presentation" class="block wrap">
+      <h2 class="label">Présentation</h2>
+      <div class="presentation">
+        <div class="prose">{paragraphs(site.intro).map((p) => <p>{p}</p>)}</div>
+        {site.skills.length > 0 && <ul class="skills">{site.skills.map((s) => <li>{s}</li>)}</ul>}
+      </div>
+    </section>
+
+    <section id="realisations" class="block wrap">
+      <h2 class="label">Réalisations</h2>
+      {categories.length > 1 && (
+        <ul class="filters" aria-label="Filtrer par catégorie">
+          <li><button type="button" data-f="" aria-pressed="true">Tout</button></li>
+          {categories.map((c) => <li><button type="button" data-f={c} aria-pressed="false">{c}</button></li>)}
+        </ul>
+      )}
+      {works.length
+        ? <ul class="grid" id="grid">{works.map((w) => <Work work={w} sizes={sizes} />)}</ul>
+        : <p class="empty">Aucune réalisation publiée pour le moment.</p>}
+    </section>
+
+    <section id="contact" class="block wrap">
+      <h2 class="label">Contact</h2>
+      <div class="contact">
+        <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <ul class="plain">
+          {site.phone && <li><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
+          {site.location && <li>{site.location}</li>}
+          {site.linkedin && <li><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a></li>}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <span>© {new Date().getFullYear()} {site.name}</span>
+    <a class="foot__art" href={url('/art/')} aria-label="Portfolio artistique"><img src={artLink} alt="" width="28" height="28" /></a>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+    const items = document.querySelectorAll<HTMLElement>('#grid .work');
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      const wanted = btn.dataset.f ?? '';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      items.forEach((it) => { it.hidden = wanted !== '' && it.dataset.category !== wanted; });
+    }));
+  </script>
+</Pro>

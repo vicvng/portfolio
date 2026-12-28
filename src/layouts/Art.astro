@@ -1,0 +1,17 @@
+---
+import '@fontsource-variable/archivo';
+import '../styles/art.css';
+import Head from '../components/Head.astro';
+import Lightbox from '../components/Lightbox.astro';
+import Smooth from '../components/Smooth.astro';
+import art from '../data/art.json';
+---
+<!doctype html>
+<html lang="fr" class="art">
+  <head><Head title={`${art.title} – ${art.subtitle}`} description={art.description} color="#0f0f10" noindex /></head>
+  <body>
+    <slot />
+    <Lightbox />
+    <Smooth />
+  </body>
+</html>

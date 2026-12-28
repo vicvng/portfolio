@@ -1,0 +1,73 @@
+---
+import Art from '../../layouts/Art.astro';
+import Work from '../../components/Work.astro';
+import art from '../../data/art.json';
+import { getWorks, paragraphs, picture } from '../../lib/utils';
+
+const works = await getWorks('artistic_projects');
+const withCover = works.filter((w) => w.data.cover);
+const lead = withCover.filter((w) => w.data.featured);
+const pick = (i: number) => picture((lead[i] ?? lead[0] ?? withCover[i] ?? withCover[0])?.data.cover);
+const hero = pick(0), aboutImg = pick(1), texture = pick(2);
+const words = art.title.trim().split(/\s+/);
+const sizes = '(min-width: 52rem) 38vw, 90vw';
+
+---
+<Art>
+  <header class="bar" id="bar">
+    <a class="brand" href="#accueil">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0v24M0 12h24M3.5 3.5l17 17M20.5 3.5l-17 17" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+      <span>{art.title}</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#productions">Productions</a>
+      <a href="#a-propos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <div class="hero__sun" aria-hidden="true"></div>
+      {hero && <img class="hero__art" src={hero.full} alt="" decoding="async" />}
+      <div class="hero__text">
+        <h1>{words.map((w) => <span>{w}</span>)}</h1>
+        <p class="hero__sub">{art.subtitle}</p>
+        <p class="hero__tag">{art.tagline}</p>
+      </div>
+      {art.vertical && <p class="hero__vertical" aria-hidden="true">{art.vertical}</p>}
+    </section>
+
+    <section id="a-propos" class="about">
+      <h2 class="label">À propos</h2>
+      <div class="about__text">{paragraphs(art.intro).map((p) => <p>{p}</p>)}</div>
+      {aboutImg && <img class="about__img" src={aboutImg.src} srcset={aboutImg.srcset} sizes="(min-width: 52rem) 42vw, 100vw" alt="" loading="lazy" decoding="async" />}
+    </section>
+
+    <section id="productions" class="works">
+      <h2 class="label">Productions</h2>
+      {works.length
+        ? <ul class="art-grid">{works.map((w) => <Work work={w} sizes={sizes} />)}</ul>
+        : <p class="empty">Aucune production publiée pour le moment.</p>}
+    </section>
+
+    <section id="contact" class="contact">
+      {texture && <img class="contact__tex" src={texture.src} alt="" loading="lazy" decoding="async" />}
+      <h2 class="label">Contact</h2>
+      <div class="contact__body">
+        <ul class="icons">
+          {art.email && <li><a href={`mailto:${art.email}`} aria-label={`E-mail : ${art.email}`}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a></li>}
+        </ul>
+        {art.email && <p class="contact__mail">{art.email}</p>}
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">© {new Date().getFullYear()} {art.title}</footer>
+
+  <script>
+    const bar = document.getElementById('bar')!;
+    new IntersectionObserver(([e]) => bar.classList.toggle('is-solid', !e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' })
+      .observe(document.querySelector('.hero')!);
+  </script>
+</Art>

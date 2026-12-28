@@ -1,0 +1,20 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '../styles/pro.css';
+import Head from '../components/Head.astro';
+import Lightbox from '../components/Lightbox.astro';
+import Smooth from '../components/Smooth.astro';
+import site from '../data/pro.json';
+interface Props { title?: string }
+const title = `${site.name} – ${site.role.split('·')[0].trim()}`;
+---
+<!doctype html>
+<html lang="fr" class="pro">
+  <head><Head title={title} description={site.description} color="#f5f3ee" /></head>
+  <body>
+    <a class="skip" href="#realisations">Aller aux réalisations</a>
+    <slot />
+    <Lightbox />
+    <Smooth />
+  </body>
+</html>

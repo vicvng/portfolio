@@ -1,0 +1,19 @@
+{
+  "name": "Votre Nom",
+  "role": "Chargé de communication · Graphisme & motion design",
+  "headline": "Communication visuelle, graphisme et motion design.",
+  "heroImage": "",
+  "intro": "Courte présentation de votre profil : ce que vous faites, pour qui et avec quelle approche.\n\nUn second paragraphe facultatif sur votre façon de travailler.",
+  "skills": [
+    "Identité visuelle",
+    "Graphisme",
+    "Motion design",
+    "Communication"
+  ],
+  "description": "Portfolio de communication visuelle, graphisme et motion design.",
+  "email": "contact@exemple.fr",
+  "phone": "",
+  "location": "Paris, France",
+  "linkedin": "https://www.linkedin.com/",
+  "artLinkImage": ""
+}

@@ -1,0 +1,39 @@
+/* Visionneuse partagée : les couleurs viennent de chaque portfolio. */
+.lb {
+  border: 0; padding: 0; margin: 0;
+  width: 100vw; max-width: none; height: 100dvh; max-height: none;
+  background: var(--lb-bg, #111); color: var(--lb-fg, #fff);
+  font-family: var(--lb-font, inherit);
+}
+.lb[open] { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; padding: env(safe-area-inset-top, 0px) 0.75rem env(safe-area-inset-bottom, 0px); }
+.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
+.lb__fig { margin: 0; display: grid; gap: 0.75rem; justify-items: center; min-width: 0; }
+.lb__media { display: grid; place-items: center; width: 100%; }
+.lb__media img, .lb__media video { max-width: 100%; max-height: calc(100dvh - 8rem); object-fit: contain; }
+.lb__cap { font-size: 0.9rem; text-align: center; }
+.lb__year { opacity: 0.7; margin-left: 0.5rem; }
+.lb button {
+  font: inherit; color: inherit; background: transparent; cursor: pointer;
+  border: 1px solid currentColor; width: 2.75rem; height: 2.75rem; border-radius: 50%; font-size: 1.1rem;
+}
+.lb button:hover { color: var(--lb-accent, #fff); }
+.lb button:focus-visible { outline: 2px solid var(--lb-accent, #fff); outline-offset: 3px; }
+.lb button[hidden] { display: none; }
+.lb__close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 0.75rem); right: 0.75rem; z-index: 1; }
+@media (max-width: 40rem) {
+  .lb[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .lb__fig { grid-row: 1; }
+  .lb__nav { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem); }
+  .lb__prev { left: 0.75rem; } .lb__next { right: 0.75rem; }
+}
+
+/* Animations : zoom depuis la vignette, fondu à la fermeture */
+.lb[open] { transform-origin: var(--ox, 50%) var(--oy, 50%); animation: lb-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.lb[open].is-closing { animation: lb-out 0.25s ease-in forwards; }
+.lb[open]::backdrop { animation: lb-fade 0.3s ease; }
+.lb__media > * { animation: lb-img 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes lb-in { from { opacity: 0; transform: scale(0.35); border-radius: 50%; } to { opacity: 1; transform: none; border-radius: 0; } }
+@keyframes lb-out { to { opacity: 0; transform: scale(0.96); } }
+@keyframes lb-fade { from { opacity: 0; } }
+@keyframes lb-img { from { opacity: 0; transform: scale(0.94); } }
+@media (prefers-reduced-motion: reduce) { .lb[open], .lb[open]::backdrop, .lb__media > * { animation: none; } }

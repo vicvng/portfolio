@@ -1,0 +1,28 @@
+---
+import { asset, picture } from '../lib/utils';
+interface Props { work: any; sizes: string }
+const { work, sizes } = Astro.props;
+const d = work.data;
+const pic = picture(d.cover);
+const video = d.video ? asset(d.video) : '';
+---
+<li class:list={['work', `work--${d.size ?? 'normal'}`, d.featured && 'is-featured']} data-category={d.category ?? ''}>
+  <button
+    type="button" class="work__open" data-lb
+    data-full={pic?.full ?? ''} data-video={video}
+    data-title={d.title} data-year={d.year ?? ''} data-alt={d.alt || d.title}
+    aria-label={`Agrandir : ${d.title}`}
+  >
+    <span class="work__media">
+      {video
+        ? <video src={video} poster={pic?.src} muted loop playsinline autoplay preload="metadata"></video>
+        : pic && <img src={pic.src} srcset={pic.srcset} sizes={sizes} width={pic.width} height={pic.height} alt="" loading="lazy" decoding="async" />}
+    </span>
+    {d.year && <span class="work__year" aria-hidden="true">{d.year}</span>}
+    <span class="work__cap">
+      <span class="work__title">{d.title}</span>
+      {d.year && <span class="work__yr">{d.year}</span>}
+      {d.category && <span class="work__cat">{d.category}</span>}
+    </span>
+  </button>
+</li>
