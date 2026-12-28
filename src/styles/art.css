@@ -1,5 +1,5 @@
 html.art {
-  --ink: #0f0f10; --cream: #ebe0d0; --indigo: #17275e; --red: #d63b25; --paper: #f4efe6; --muted: #a8a39a;
+  --ink: #0f0f10; --cream: #ebe0d0; --red: #d63b25; --paper: #f4efe6; --muted: #a8a39a;
   --font: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --pad: clamp(1.25rem, 5vw, 4.5rem);
   --lb-bg: #0f0f10; --lb-fg: #f4efe6; --lb-accent: #d63b25; --lb-font: 'Archivo Variable', system-ui, sans-serif;
@@ -23,9 +23,9 @@ html.art {
 .bar nav a:hover { border-bottom-color: var(--red); }
 
 /* Hero */
-.hero { position: relative; isolation: isolate; overflow: hidden; min-height: max(92svh, 34rem); display: flex; align-items: center; padding: 7rem var(--pad) 9rem; background: var(--indigo); }
-.hero__sun { position: absolute; z-index: -2; width: min(52vw, 44rem); aspect-ratio: 1; border-radius: 50%; background: var(--red); top: -8%; left: 30%; }
-.hero__art { position: absolute; z-index: -1; top: 0; right: 0; height: 100%; width: min(72vw, 70rem); object-fit: cover; -webkit-mask-image: linear-gradient(to right, transparent, #000 32%); mask-image: linear-gradient(to right, transparent, #000 32%); }
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: max(92svh, 34rem); display: flex; align-items: center; padding: 7rem var(--pad) 9rem; background: var(--ink); }
+.hero__art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+.hero::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(15 15 16 / 0.45), rgb(15 15 16 / 0.1) 50%, transparent 75%); pointer-events: none; }
 .hero__text { max-width: 40rem; }
 .hero h1 { margin: 0; font: 700 clamp(3rem, 9vw, 7.5rem)/0.92 var(--font); text-transform: uppercase; letter-spacing: -0.01em; overflow-wrap: anywhere; text-shadow: 0 2px 30px rgb(0 0 0 / 0.25); }
 .hero h1 span { display: block; }
@@ -93,7 +93,7 @@ html.art {
 .foot { padding: 1.75rem var(--pad) calc(1.75rem + env(safe-area-inset-bottom, 0px)); background: #0a0a0b; color: var(--muted); font-size: 0.75rem; }
 
 @media (max-width: 51.99rem) {
-  .hero__art { width: 100%; opacity: 0.6; }
+  .hero::after { background: rgb(15 15 16 / 0.35); }
   .hero { padding-bottom: 8rem; }
   .bar nav a { letter-spacing: 0.14em; }
   .brand span { display: none; }

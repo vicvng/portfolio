@@ -5,10 +5,10 @@ import art from '../../data/art.json';
 import { getWorks, paragraphs, picture } from '../../lib/utils';
 
 const works = await getWorks('artistic_projects');
-const withCover = works.filter((w) => w.data.cover);
-const lead = withCover.filter((w) => w.data.featured);
-const pick = (i: number) => picture((lead[i] ?? lead[0] ?? withCover[i] ?? withCover[0])?.data.cover);
-const hero = pick(0), aboutImg = pick(1), texture = pick(2);
+const A = art as Record<string, any>;
+const hero = picture(A.heroImage);
+const aboutImg = picture(A.aboutImage);
+const texture = picture(A.contactImage);
 const words = art.title.trim().split(/\s+/);
 const sizes = '(min-width: 52rem) 38vw, 90vw';
 
@@ -28,7 +28,6 @@ const sizes = '(min-width: 52rem) 38vw, 90vw';
 
   <main>
     <section id="accueil" class="hero">
-      <div class="hero__sun" aria-hidden="true"></div>
       {hero && <img class="hero__art" src={hero.full} alt="" decoding="async" />}
       <div class="hero__text">
         <h1>{words.map((w) => <span>{w}</span>)}</h1>
