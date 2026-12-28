@@ -1,10 +1,11 @@
 ---
-title: Production d’exemple 7
-published: true
-featured: false
-order: 7
-year: 2025
+title: Chara design
+year: 2024
+cover: /uploads/Illustration_sans_titre.jpg
+alt: Planche de chara-design
+category: Chara-design
 size: wide
-cover: /uploads/art-7.svg
-alt: Visuel d’exemple 7
+order: 2
+featured: false
+published: true
 ---
