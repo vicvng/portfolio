@@ -1,10 +1,11 @@
 ---
-title: Production d’exemple 5
-published: true
-featured: false
-order: 5
+title: Chara-design
 year: 2025
-size: normal
-cover: /uploads/art-5.svg
-alt: Visuel d’exemple 5
+cover: /uploads/Illustration_sans_titre(2).jpg
+alt: Planche de chara-design
+category: Chara-design
+size: wide
+order: 1
+featured: false
+published: true
 ---
