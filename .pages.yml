@@ -1,0 +1,102 @@
+# Configuration de Pages CMS (https://pagescms.org)
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  # ------------------------------------------------------------------ PRO
+  - name: professional_projects
+    label: Portfolio professionnel – Réalisations
+    type: collection
+    path: src/content/professional_projects
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [year, category, published, featured, order]
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: title, label: Titre / légende, type: string, required: true }
+      - { name: year, label: Année de production, type: number }
+      - { name: cover, label: Visuel de couverture (JPG, PNG, WebP ou GIF), type: image }
+      - name: video
+        label: Boucle vidéo facultative (MP4 ou WebM, sans son)
+        type: file
+        options: { extensions: [mp4, webm] }
+      - { name: alt, label: Description du visuel (accessibilité), type: string }
+      - { name: category, label: Catégorie (facultatif), type: string }
+      - { name: order, label: Ordre d’affichage (le plus petit en premier), type: number, default: 100 }
+      - { name: featured, label: Mettre en avant (affiché en plus grand), type: boolean, default: false }
+      - { name: published, label: Publié sur le site, type: boolean, default: true }
+
+  - name: pro_site
+    label: Portfolio professionnel – Textes et contact
+    type: file
+    path: src/data/pro.json
+    format: json
+    fields:
+      - { name: name, label: Nom, type: string }
+      - { name: role, label: Métier, type: string }
+      - { name: headline, label: Accroche principale, type: text }
+      - { name: heroImage, label: Visuel d’introduction (facultatif), type: image }
+      - { name: intro, label: Présentation (séparer les paragraphes par une ligne vide), type: text }
+      - { name: skills, label: Domaines de compétence, type: string, list: true }
+      - { name: description, label: Description pour les moteurs de recherche, type: text }
+      - { name: email, label: E-mail, type: string }
+      - { name: phone, label: Téléphone (facultatif), type: string }
+      - { name: location, label: Localisation, type: string }
+      - { name: linkedin, label: Lien LinkedIn, type: string }
+      - { name: artLinkImage, label: Petite image du lien discret vers le portfolio artistique (pied de page, facultatif), type: image }
+
+  # ------------------------------------------------------------------ ART
+  - name: artistic_projects
+    label: Portfolio artistique – Productions
+    type: collection
+    path: src/content/artistic_projects
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [year, size, published, featured, order]
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: title, label: Titre / légende, type: string, required: true }
+      - { name: year, label: Année, type: number }
+      - { name: cover, label: Visuel (JPG, PNG, WebP ou GIF), type: image }
+      - name: video
+        label: Boucle vidéo facultative (MP4 ou WebM, sans son)
+        type: file
+        options: { extensions: [mp4, webm] }
+      - { name: alt, label: Description du visuel (accessibilité), type: string }
+      - { name: category, label: Catégorie (facultatif), type: string }
+      - name: size
+        label: Format dans la composition
+        type: select
+        default: normal
+        options:
+          values:
+            - { value: normal, label: Normal }
+            - { value: wide, label: Large (paysage) }
+            - { value: large, label: Grand (carré) }
+            - { value: tall, label: Haut (portrait) }
+      - { name: order, label: Ordre d’affichage (le plus petit en premier), type: number, default: 100 }
+      - { name: featured, label: Mettre en avant (les trois premières servent de visuels pour l’introduction, À propos et Contact), type: boolean, default: false }
+      - { name: published, label: Publié sur le site, type: boolean, default: true }
+
+  - name: art_site
+    label: Portfolio artistique – Textes et contact
+    type: file
+    path: src/data/art.json
+    format: json
+    fields:
+      - { name: title, label: Nom d’artiste ou titre (un mot par ligne à l’écran), type: string }
+      - { name: subtitle, label: Sous-titre (sous le nom), type: string }
+      - { name: tagline, label: Accroche courte, type: text }
+      - { name: vertical, label: Texte vertical (bord droit de l’introduction), type: string }
+      - { name: intro, label: Texte « À propos » (séparer les paragraphes par une ligne vide), type: text }
+      - { name: description, label: Description pour les moteurs de recherche, type: text }
+      - { name: email, label: E-mail (facultatif), type: string }
