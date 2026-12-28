@@ -4,9 +4,9 @@
   "headline": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
   "intro": "Courte présentation de votre profil : ce que vous faites, pour qui et avec quelle approche.\n\nUn second paragraphe facultatif sur votre façon de travailler.",
   "skills": [
+    "Communication",
     "Identité visuelle",
     "Graphisme",
-    "Communication",
     "Motion design"
   ],
   "description": "Portfolio de communication visuelle, graphisme et motion design.",
