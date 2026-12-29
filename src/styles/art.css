@@ -37,14 +37,17 @@ html.art {
 .label::after { content: ''; display: block; width: 2.2rem; height: 2px; margin-top: 0.7rem; background: currentColor; }
 
 /* À propos : bande crème à bord incliné */
-.about { position: relative; z-index: 1; margin-top: -4vw; padding: calc(4vw + clamp(3rem, 6vw, 5rem)) var(--pad) clamp(2.5rem, 5vw, 4rem); background: var(--cream); color: var(--ink); clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%); display: grid; gap: 2rem; align-items: center; }
-.about__text { max-width: 68ch; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.85; }
+.about { position: relative; z-index: 1; margin-top: -4vw; padding: calc(4vw + clamp(2rem, 4vw, 3rem)) clamp(0.75rem, 2vw, 1.5rem) clamp(1.5rem, 3vw, 2.5rem) var(--pad); background: var(--cream); color: var(--ink); clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%); display: grid; gap: 2rem; align-items: center; }
+.about__copy { display: flex; flex-direction: column; gap: 1.25rem; padding-right: var(--pad); }
+.about__copy .label { flex: none; }
+.about__text { max-width: 60ch; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.85; }
 .about__text p { margin-bottom: 1.2em; }
 .about__text p:last-child { margin: 0; }
 .about__img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; align-self: center; }
 @media (min-width: 52rem) {
-  .about { grid-template-columns: minmax(0, 1fr) minmax(0, 30%); gap: 1.75rem 3rem; align-items: center; }
-  .about .label { grid-column: 1 / -1; }
+  .about { grid-template-columns: minmax(0, 1fr) minmax(0, 50%); gap: 2rem 2.5rem; }
+  .about__copy { flex-direction: row; align-items: flex-start; gap: 2rem; padding-right: 0; }
+  .about__copy .label { padding-top: 0.2rem; min-width: 6.5rem; }
 }
 
 /* Productions : collage incliné sur fond noir */
