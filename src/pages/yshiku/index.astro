@@ -37,9 +37,11 @@ const sizes = '(min-width: 52rem) 38vw, 90vw';
     </section>
 
     <section id="a-propos" class="about">
-      <h2 class="label">À propos</h2>
-      <div class="about__text">{paragraphs(art.intro).map((p) => <p>{p}</p>)}</div>
-      {aboutImg && <img class="about__img" src={aboutImg.src} srcset={aboutImg.srcset} sizes="(min-width: 52rem) 42vw, 100vw" alt="" loading="lazy" decoding="async" />}
+      <div class="about__copy">
+        <h2 class="label">À propos</h2>
+        <div class="about__text">{paragraphs(art.intro).map((p) => <p>{p}</p>)}</div>
+      </div>
+      {aboutImg && <img class="about__img" src={aboutImg.src} srcset={aboutImg.srcset} sizes="(min-width: 52rem) 50vw, 100vw" alt="" loading="lazy" decoding="async" />}
     </section>
 
     <section id="productions" class="works">
