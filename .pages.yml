@@ -49,7 +49,6 @@ content:
       - { name: phone, label: Téléphone (facultatif), type: string }
       - { name: location, label: Localisation, type: string }
       - { name: linkedin, label: Lien LinkedIn, type: string }
-      - { name: artLinkImage, label: Petite image du lien discret vers le portfolio artistique (pied de page, facultatif), type: image }
 
   # ------------------------------------------------------------------ ART
   - name: artistic_projects
