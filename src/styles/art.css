@@ -37,17 +37,19 @@ html.art {
 .label::after { content: ''; display: block; width: 2.2rem; height: 2px; margin-top: 0.7rem; background: currentColor; }
 
 /* À propos : bande crème à bord incliné */
-.about { position: relative; z-index: 1; margin-top: -4vw; padding: calc(4vw + clamp(2rem, 4vw, 3rem)) clamp(0.75rem, 2vw, 1.5rem) clamp(1.5rem, 3vw, 2.5rem) var(--pad); background: var(--cream); color: var(--ink); clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%); display: grid; gap: 2rem; align-items: center; }
-.about__copy { display: flex; flex-direction: column; gap: 1.25rem; padding-right: var(--pad); }
+.about { --about-edge: 0px; position: relative; z-index: 1; background: var(--cream); color: var(--ink); display: grid; }
+.about__copy { align-self: center; display: flex; flex-direction: column; gap: 1.25rem; padding: clamp(2.5rem, 5vw, 4rem) var(--pad); }
 .about__copy .label { flex: none; }
 .about__text { max-width: 60ch; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.85; }
 .about__text p { margin-bottom: 1.2em; }
 .about__text p:last-child { margin: 0; }
-.about__img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; align-self: center; }
+.about__media { position: relative; min-height: clamp(14rem, 45vw, 18rem); margin: var(--about-edge); }
+.about__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; }
 @media (min-width: 52rem) {
-  .about { grid-template-columns: minmax(0, 1fr) minmax(0, 50%); gap: 2rem 2.5rem; }
-  .about__copy { flex-direction: row; align-items: flex-start; gap: 2rem; padding-right: 0; }
+  .about { grid-template-columns: minmax(0, 1fr) minmax(0, 50%); }
+  .about__copy { flex-direction: row; align-items: flex-start; gap: 2rem; padding-right: 2rem; }
   .about__copy .label { padding-top: 0.2rem; min-width: 6.5rem; }
+  .about__media { min-height: 22rem; }
 }
 
 /* Productions : collage incliné sur fond noir */
@@ -66,9 +68,7 @@ html.art {
   .work:nth-child(5n + 4) { margin-top: 1.25rem; }
 }
 .work__open { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: zoom-in; }
-.work__media { display: block; overflow: hidden; background: #1c1c1e; aspect-ratio: 5 / 4; clip-path: polygon(0 1.5%, 100% 0, 99% 100%, 0 97%); transition: filter 0.3s, transform 0.2s; }
-.work:nth-child(3n + 2) .work__media { clip-path: polygon(0 0, 100% 2%, 100% 98%, 1% 100%); }
-.work:nth-child(3n) .work__media { clip-path: polygon(0 2%, 99% 0, 100% 97%, 0 100%); }
+.work__media { display: block; overflow: hidden; background: #1c1c1e; aspect-ratio: 5 / 4; transition: filter 0.3s, transform 0.2s; }
 .work--wide .work__media { aspect-ratio: 16 / 10; }
 .work--large .work__media { aspect-ratio: 4 / 3; }
 .work--tall .work__media { aspect-ratio: 3 / 4; }
@@ -90,7 +90,6 @@ html.art {
 .icons a:hover { background: var(--red); border-color: var(--red); }
 .icons svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .icons .icons__txt { width: auto; padding: 0 1.2rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.74rem; font-weight: 600; }
-.contact__mail { margin: 1.25rem 0 0; color: var(--muted); font-size: 0.85rem; }
 .foot { padding: 1.75rem var(--pad) calc(1.75rem + env(safe-area-inset-bottom, 0px)); background: #0a0a0b; color: var(--muted); font-size: 0.75rem; }
 
 @media (max-width: 51.99rem) {
