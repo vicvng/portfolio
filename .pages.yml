@@ -97,6 +97,7 @@ content:
       - { name: tagline, label: Accroche courte, type: text }
       - { name: heroImage, label: Image de l’introduction (grande, plein cadre), type: image }
       - { name: aboutImage, label: Image de la section À propos, type: image }
+      - { name: aboutFocus, label: Cadrage de l’image À propos (partie à garder visible), type: select, default: center, options: { values: [ { value: top, label: Haut }, { value: center, label: Centre }, { value: bottom, label: Bas } ] } }
       - { name: contactImage, label: Image de fond de la section Contact (facultatif), type: image }
       - { name: intro, label: Texte « À propos » (séparer les paragraphes par une ligne vide), type: text }
       - { name: description, label: Description pour les moteurs de recherche, type: text }
