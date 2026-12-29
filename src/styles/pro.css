@@ -71,7 +71,4 @@ html.pro {
 .empty { color: var(--muted); }
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 2.5rem 3rem; color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { html.pro { scroll-behavior: auto; } }
-.foot__art { display: block; line-height: 0; padding: 0.5rem; margin: -0.5rem; opacity: 0.2; }
-.foot__art img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
-.foot__art:focus-visible { opacity: 1; }
 .presentation__img { width: 100%; height: auto; margin-bottom: 1.5rem; }

@@ -9,7 +9,6 @@ const categories = [...new Set(works.map((w) => w.data.category).filter(Boolean)
 const S = site as Record<string, any>;
 const hero = picture(S.heroImage);
 const aboutImg = picture(S.aboutImage);
-const artLink = picture(site.artLinkImage)?.src ?? url('/art-link.svg');
 const sizes = '(min-width: 62rem) 33vw, (min-width: 40rem) 50vw, 100vw';
 ---
 <Pro>
@@ -75,10 +74,7 @@ const sizes = '(min-width: 62rem) 33vw, (min-width: 40rem) 50vw, 100vw';
     </section>
   </main>
 
-  <footer class="foot wrap">
-    <span>© {new Date().getFullYear()} {site.name}</span>
-    <a class="foot__art" href={url('/art/')} aria-label="Portfolio artistique"><img src={artLink} alt="" width="28" height="28" /></a>
-  </footer>
+  <footer class="foot wrap"><span>© {new Date().getFullYear()} {site.name}</span></footer>
 
   <script>
     const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');

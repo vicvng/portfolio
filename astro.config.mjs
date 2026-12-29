@@ -10,5 +10,5 @@ export default defineConfig({
   site: owner ? `https://${owner}.github.io` : undefined,
   base: owner && !isUserSite ? `/${repo}` : '/',
   trailingSlash: 'always',
-  integrations: owner ? [sitemap({ filter: (page) => !page.includes('/art/') })] : [],
+  integrations: owner ? [sitemap({ filter: (page) => !page.includes('/yshiku/') })] : [],
 });
